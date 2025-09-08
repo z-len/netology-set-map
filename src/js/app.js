@@ -11,6 +11,9 @@
 // loadGame();
 
 // saveGame();
+
+import Character from "./domain";
+import Team from "./team";
 import { healthUser } from "./user" 
 import { sortByHealth as heroSortByHealth } from "./hero";
 
@@ -31,3 +34,14 @@ const heroes = [
 
 let sortedHeroes = heroSortByHealth(heroes)
 console.log(sortedHeroes)
+
+const teamMember1 = new Character('Илья Муромец');
+const teamMember2 = new Character('Добрыня Никитич');
+const teamMember3 = new Character('Алеша Попович');
+
+const team = new Team();
+
+team.add(teamMember1)
+team.addAll(teamMember2, teamMember3)
+
+console.log(team.toArray());
